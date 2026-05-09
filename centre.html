@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATTT – Choix du Centre</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="screen active" id="screen-centre">
+    <div class="screen-header">
+      <a href="index-accueil.html" class="back-btn">←</a>
+      <span class="step-label">Étape 1 / 3</span>
+      <div class="step-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="screen-body">
+      <h2 class="screen-title">Choisir un Centre</h2>
+      <p class="screen-sub">Sélectionnez votre centre de visite</p>
+
+      <div class="centre-list" id="centreList">
+        <div class="centre-item" data-centre="Tunis El Menzah" onclick="selectCentre(this)">
+          <div class="centre-icon">🏛️</div>
+          <div class="centre-info">
+            <strong>Centre Tunis El Menzah</strong>
+            <span>Tunis — Ariana</span>
+          </div>
+          <div class="centre-check">✓</div>
+        </div>
+        <div class="centre-item" data-centre="Sfax Gremda" onclick="selectCentre(this)">
+          <div class="centre-icon">🏙️</div>
+          <div class="centre-info">
+            <strong>Centre Sfax Gremda</strong>
+            <span>Sfax</span>
+          </div>
+          <div class="centre-check">✓</div>
+        </div>
+        <div class="centre-item" data-centre="Sousse Kentaoui" onclick="selectCentre(this)">
+          <div class="centre-icon">🌊</div>
+          <div class="centre-info">
+            <strong>Centre Sousse Kentaoui</strong>
+            <span>Sousse</span>
+          </div>
+          <div class="centre-check">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="nextPage()">
+        Continuer <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="state.js"></script>
+  <script>
+    // Restaurer la sélection si retour en arrière
+    const saved = getState();
+    if (saved.centre) {
+      document.querySelectorAll('.centre-item').forEach(item => {
+        if (item.dataset.centre === saved.centre) item.classList.add('selected');
+      });
+    }
+
+    function selectCentre(el) {
+      document.querySelectorAll('.centre-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function nextPage() {
+      const selected = document.querySelector('.centre-item.selected');
+      if (!selected) {
+        showToast('⚠️ Veuillez choisir un centre');
+        shake('#centreList');
+        return;
+      }
+      const state = getState();
+      state.centre = selected.dataset.centre;
+      saveState(state);
+      window.location.href = 'date.html';
+    }
+  </script>
+</body>
+</html>

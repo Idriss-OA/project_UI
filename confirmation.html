@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATTT – Confirmation</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="screen active" id="screen-confirm">
+    <div class="confirm-content">
+      <div class="confirm-anim">
+        <div class="check-circle">
+          <svg viewBox="0 0 52 52">
+            <circle class="check-circle-bg" cx="26" cy="26" r="25"/>
+            <path class="check-mark" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+      </div>
+      <h2 class="confirm-title">Rendez-vous Confirmé !</h2>
+      <p class="confirm-msg">Votre réservation a été enregistrée avec succès.</p>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <a href="index-accueil.html" class="btn-outline"
+         onclick="sessionStorage.removeItem('attt_state')">
+        ← Nouvelle réservation
+      </a>
+    </div>
+  </div>
+
+  <script src="state.js"></script>
+  <script>
+    const s = getState();
+    if (!s.nom) window.location.href = 'index-accueil.html';
+
+    const dateObj = new Date(s.date);
+    const dateStr = dateObj.toLocaleDateString('fr-TN', {
+      weekday:'long', day:'numeric', month:'long', year:'numeric'
+    });
+
+    document.getElementById('confirmDetails').innerHTML = `
+      <strong>Nom :</strong> ${s.nom}<br>
+      <strong>CIN :</strong> ${s.cin}<br>
+      <strong>Téléphone :</strong> ${s.tel}<br>
+      <strong>Centre :</strong> ${s.centre}<br>
+      <strong>Date :</strong> ${dateStr}<br>
+      <strong>Heure :</strong> ${s.heure}<br>
+      <strong>Véhicule :</strong> ${s.marque} — ${s.immat}
+    `;
+  </script>
+</body>
+</html>

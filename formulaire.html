@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATTT – Formulaire</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="screen active" id="screen-form">
+    <div class="screen-header">
+      <a href="date.html" class="back-btn">←</a>
+      <span class="step-label">Étape 3 / 3</span>
+      <div class="step-dots">
+        <span class="dot done"></span>
+        <span class="dot done"></span>
+        <span class="dot active"></span>
+      </div>
+    </div>
+
+    <div class="screen-body">
+      <h2 class="screen-title">Formulaire</h2>
+      <p class="screen-sub">Vos informations personnelles</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="nom" placeholder="Ex: Ahmed Ben Ali"/>
+        </div>
+        <div class="form-group">
+          <label>CIN</label>
+          <input type="text" id="cin" placeholder="Ex: 12345678" maxlength="8"/>
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="tel" placeholder="Ex: 20 123 456"/>
+        </div>
+        <div class="form-group">
+          <label>Marque du véhicule</label>
+          <input type="text" id="marque" placeholder="Ex: Volkswagen"/>
+        </div>
+        <div class="form-group full">
+          <label>Numéro d'immatriculation</label>
+          <input type="text" id="immat" placeholder="Ex: 123 TUN 4567"/>
+        </div>
+      </div>
+
+      <div class="recap-card" id="recapCard"></div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="submitForm()">
+        Confirmer la réservation <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="state.js"></script>
+  <script>
+    const appState = getState();
+
+    // Guards
+    if (!appState.centre) window.location.href = 'centre.html';
+    if (!appState.date)   window.location.href = 'date.html';
+
+    // Restaurer les valeurs si retour en arrière
+    if (appState.nom)    document.getElementById('nom').value    = appState.nom;
+    if (appState.cin)    document.getElementById('cin').value    = appState.cin;
+    if (appState.tel)    document.getElementById('tel').value    = appState.tel;
+    if (appState.marque) document.getElementById('marque').value = appState.marque;
+    if (appState.immat)  document.getElementById('immat').value  = appState.immat;
+
+    // Récapitulatif RDV
+    const dateObj = new Date(appState.date);
+    const dateStr = dateObj.toLocaleDateString('fr-TN', {
+      weekday:'long', day:'numeric', month:'long', year:'numeric'
+    });
+    document.getElementById('recapCard').innerHTML = `
+      <strong>Centre :</strong> ${appState.centre}<br>
+      <strong>Date :</strong> ${dateStr}<br>
+      <strong>Heure :</strong> ${appState.heure}
+    `;
+
+    function submitForm() {
+      const fields = ['nom','cin','tel','marque','immat'];
+      let valid = true;
+
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.classList.add('error');
+          valid = false;
+        } else {
+          el.classList.remove('error');
+        }
+      });
+
+      if (!valid) { showToast('⚠️ Veuillez remplir tous les champs'); return; }
+
+      const cin = document.getElementById('cin').value.trim();
+      if (!/^\d{8}$/.test(cin)) {
+        document.getElementById('cin').classList.add('error');
+        showToast('⚠️ CIN : 8 chiffres requis');
+        return;
+      }
+
+      const state = getState();
+      state.nom    = document.getElementById('nom').value.trim();
+      state.cin    = cin;
+      state.tel    = document.getElementById('tel').value.trim();
+      state.marque = document.getElementById('marque').value.trim();
+      state.immat  = document.getElementById('immat').value.trim();
+      saveState(state);
+
+      window.location.href = 'confirmation.html';
+    }
+  </script>
+</body>
+</html>

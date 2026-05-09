@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATTT – Accueil</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="screen active" id="screen-home">
+    <div class="home-bg">
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="home-content">
+      <div class="badge">Officiel</div>
+      <h1 class="home-title">ATTT</h1>
+      <p class="home-subtitle">Agence Technique de Transport de Tunisie</p>
+
+
+
+      <div class="home-bottom">
+        <div class="tagline">
+          <span class="tag-icon">⚡</span>
+          <span>Visite technique <strong>rapide</strong> et <strong>simplifiée</strong></span>
+        </div>
+        <a href="centre.html" class="btn-primary pulse">
+          Réserver un RDV
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="state.js"></script>
+  <script>
+    sessionStorage.removeItem('attt_state');
+  </script>
+</body>
+</html>

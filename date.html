@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATTT – Date et Horaire</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="screen active" id="screen-date">
+    <div class="screen-header">
+      <a href="centre.html" class="back-btn">←</a>
+      <span class="step-label">Étape 2 / 3</span>
+      <div class="step-dots">
+        <span class="dot done"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <div class="screen-body">
+      <h2 class="screen-title">Date et Horaire</h2>
+      <p class="screen-sub">Choisissez votre créneau disponible</p>
+
+      <div class="calendar-widget">
+        <div class="cal-nav">
+          <button class="cal-arrow" onclick="changeMonth(-1)">‹</button>
+          <div class="cal-month-year">
+            <select id="monthSel" onchange="renderCalendar()"></select>
+            <select id="yearSel"  onchange="renderCalendar()"></select>
+          </div>
+          <button class="cal-arrow" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-days-header">
+          <span>Dim</span><span>Lun</span><span>Mar</span><span>Mer</span>
+          <span>Jeu</span><span>Ven</span><span>Sam</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="time-slots" id="timeSlots" style="display:none">
+        <p class="slots-label">Créneaux disponibles :</p>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="nextPage()">
+        Continuer <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- state.js DOIT être chargé avant calendar.js -->
+  <script src="state.js"></script>
+  <script src="calendar.js"></script>
+  <script>
+    // Guard : doit avoir un centre sélectionné
+    if (!getState().centre) window.location.href = 'centre.html';
+
+    // Initialiser le calendrier
+    initCalendar();
+
+    function nextPage() {
+      const state = getState();
+      if (!state.date)  { showToast('⚠️ Choisissez une date'); return; }
+      if (!state.heure) { showToast('⚠️ Choisissez un créneau horaire'); return; }
+      window.location.href = 'formulaire.html';
+    }
+  </script>
+</body>
+</html>
